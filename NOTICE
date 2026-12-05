@@ -1,0 +1,12 @@
+xmrig-q512 is a modified version of XMRig 6.27.0 (https://github.com/xmrig/xmrig),
+made by Kobold Pool in December 2026. XMRig is licensed under the GNU GPL v3 (see LICENSE);
+this modified version is released under the same licence.
+
+Changes from upstream XMRig v6.27.0:
+- New algorithm "rx/q512" (alias "q512") for the Q512 coin: RandomX rx/0 hashed over the
+  121-byte Q512 block header. The miner writes its 4-byte nonce at bytes 80..83; bytes
+  84..87 are set by the pool and left untouched. The RandomX key is always the 23-byte
+  string "Q512-RandomX-Mainnet-v1"; the pool's seed_hash is ignored for this algorithm.
+  (src/base/crypto/Algorithm.h, src/base/crypto/Algorithm.cpp, src/base/net/stratum/Job.cpp)
+- Default and minimum donate level set to 0 (src/donate.h).
+- CPU backend only: rx/q512 is not supported by the OpenCL or CUDA backends.
